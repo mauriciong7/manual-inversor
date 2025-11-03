@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Manual Completo: Inversor Altivar 12 (ATV12H037M2)</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Manual de Referência e Guia Operacional</h1>
+        <h2>Inversor de Frequência Altivar 12 (ATV12H037M2)</h2>
+        <h3>Para o que serve o altivar? <br> Controlar Velocidade - Permite que o motor gire na velocidade exata
+            necessária para a aplicação (bombas, esteiras, ventiladores). <br> Economia de Energia - Reduz o consumo do
+            motor, especialmente em aplicações onde a velocidade é variável. <br> Partida Suave - Elimina o tranco na
+            ligação, prolongando a vida útil do motor e da máquina. <br> Proteção - Monitora e protege o motor contra
+            sobrecarga e outras falhas.</h3>
+
+        <div class="alert-danger">
+            <h3>⚠️ Informação CRÍTICA de Segurança e Referência (LEIA ANTES DE INICIAR)</h3>
+
+            <p><strong>Desenergização:</strong> Toda a instalação, reparo e manutenção deve ser feita por **pessoal
+                qualificado**, com a energia totalmente desligada e bloqueada. Após desligar, **AGUARDE 15 MINUTOS**
+                para que os capacitores internos descarreguem. O LED apagado **NÃO** garante ausência de tensão.</p>
+
+            <p class="mt-1">**Procedimento de Verificação (Após 15 min):** Meça a tensão do barramento CC entre os
+                bornes **<span class="code">PA/+</span>** e **<span class="code">PC/–</span>** e certifique-se de que a
+                tensão seja **menor do que 42 Vcc**.</p>
+
+            <p><strong>Ferramental e Toque:</strong> Utilize **SOMENTE** ferramentas com isolamento elétrico. **NÃO
+                TOQUE** em componentes não blindados ou bornes enquanto o equipamento estiver energizado.</p>
+
+            <p><strong>Compatibilidade de Tensão:</strong> Confirme que a tensão de alimentação (Monofásica 220V) é
+                compatível com o inversor. **Risco de dano ao equipamento e incêndio.**</p>
+        </div>
+
+        <div class="section-box">
+            <h2> Referências e Especificações Técnicas</h2>
+
+            <h3>Dados do Inversor (ATV12H037M2)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Detalhe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Potência Nominal</td>
+                        <td>**0,37 kW / 0,5 CV**</td>
+                    </tr>
+                    <tr>
+                        <td>Tensão de Alimentação</td>
+                        <td>**Monofásica 200 V a 240 V** ($\pm 10\%$)</td>
+                    </tr>
+                    <tr>
+                        <td>Corrente Nominal de Saída</td>
+                        <td>2,4 A</td>
+                    </tr>
+                    <tr>
+                        <td>Grau de Proteção</td>
+                        <td>IP20 (Montagem em Painel)</td>
+                    </tr>
+                    <tr>
+                        <td>Comunicação</td>
+                        <td>Modbus Integrado</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Dados de Placa do Motor (W22 Premium) para Parametrização</h3>
+            <p>Os dados abaixo devem ser inseridos no menu <span class="code">DRC</span> do inversor:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parâmetro Físico</th>
+                        <th>Valor (W22)</th>
+                        <th>Código ATV12</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Potência Elétrica ($P_E$)</td>
+                        <td>0,37 kW</td>
+                        <td><span class="code">nPr</span></td>
+                    </tr>
+                    <tr>
+                        <td>Tensão Nominal ($V$)</td>
+                        <td>**220 V** (Ligação $\Delta$)</td>
+                        <td><span class="code">UnS</span></td>
+                    </tr>
+                    <tr>
+                        <td>Corrente Nominal ($I$)</td>
+                        <td>1,5 A</td>
+                        <td><span class="code">nCr</span></td>
+                    </tr>
+                    <tr>
+                        <td>Velocidade Nominal (RPM)</td>
+                        <td>1700 RPM</td>
+                        <td><span class="code">SPd</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert-info">
+                <strong>Observação Importante sobre Proteção:</strong> O motor deve estar configurado para ligação em
+                **Triângulo ($\Delta$)** para receber 220V trifásico do inversor.
+                <p>O parâmetro **Corrente Térmica do Motor (<span class="code">ItH</span>)** deve ser ajustado para a
+                    corrente nominal lida na placa do motor (1.5 A) para garantir a proteção correta do motor pelo
+                    inversor.</p>
+
+                <p class="mt-1"><strong>⚠️ Proteção Limitada:</strong> Se você utilizar um motor com corrente nominal
+                    **menor que $20\%$** da corrente nominal do inversor (2.4 A), o inversor **NÃO** fornecerá proteção
+                    térmica. Nesses casos, providencie um meio alternativo de proteção térmica para o motor.</p>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2> Guia de Uso: Conexão, Parametrização e Comando</h2>
+
+            <ol class="step-list">
+
+                <li>
+                    <h3>0. Montagem, Ventilação e Fiação</h3>
+                    <p><strong>Montagem:</strong> Instale o inversor **verticalmente** (máximo $\pm 10^\circ$) para
+                        garantir o resfriamento por ventilação de baixo para cima. Evite proximidade com elementos
+                        geradores de calor.</p>
+
+                    <p class="alert-info mt-1" style="padding: 8px 10px; border-left: 3px solid #0077b6;">
+                        **Esclarecimento ($\pm 10^\circ$):** Este valor define a tolerância angular máxima (que seria +
+                        ou - 10 graus). O inversor deve ser montado o mais próximo possível da vertical ($0^\circ$).
+                        Inclinações superiores a $10^\circ$ podem comprometer o fluxo de ar, resultando em
+                        superaquecimento e falhas no equipamento.
+                    </p>
+
+                    <p><strong>Espaçamento Mínimo:</strong> Respeite um espaço livre **$\ge 50 \text{ mm}$ de cada
+                        lado** (maior ou igual a 50 milímetros) para circulação de ar e dissipação de calor.</p>
+                    <p><strong>Aterramento:</strong> Conecte o borne **<span class="code">PE</span>** (Terra) do
+                        inversor à terra de proteção. Certifique-se de que a resistência de terra seja **$\le 1 \text{
+                        ohm}$**.</p>
+                    <p><strong>Fiação:</strong> Mantenha os cabos de potência afastados dos cabos de comando (AI1, LIx).
+                        Se for inevitável, mantenha-os cruzados em **$90^\circ$** (menor ou igual a um ohm).</p>
+                </li>
+
+                <li>
+                    <h3>b. Conexão de Potência e Motor</h3>
+                    <p>Alimente o inversor em **<span class="code">L1/L</span>** e **<span class="code">L2/N</span>**
+                        (220V Monofásico). Conecte o motor nos bornes **<span class="code">U, V, W</span>**. **NÃO**
+                        aplique energia antes de finalizar toda a fiação e verificação de segurança.</p>
+                </li>
+
+                <li>
+                    <h3>c. Parametrização do Motor (Menu <span class="code">DRC</span>)</h3>
+                    <p>Acesse <span class="code">CONF</span> > <span class="code">FULL</span> > <span
+                            class="code">DRC</span>. Insira os valores de <span class="code">nPr</span>, <span
+                            class="code">UnS</span>, <span class="code">nCr</span> (Corrente Térmica) e <span
+                            class="code">SPd</span> (conforme tabela acima) para que o inversor se ajuste corretamente
+                        ao motor.</p>
+                </li>
+
+                <li>
+                    <h3>d. Configuração de Controle (Menu <span class="code">FUN</span>) e Rampas</h3>
+                    <p>Acesse <span class="code">CONF</span> > <span class="code">FULL</span> > <span
+                            class="code">FUN</span>:</p>
+                    <ul>
+                        <li><span class="code">rPA</span> (Aceleração) e <span class="code">rPd</span> (Desaceleração):
+                            Ajuste para um valor seguro (Ex: 3.0s).</li>
+                        <li><span class="code">LAt</span> (Referência): Defina **<span class="code">LOC</span>**
+                            (potenciômetro/display) para controle local ou **<span class="code">AI1</span>** (entrada
+                            analógica) para controle externo.</li>
+                    </ul>
+                </li>
+
+                <li>
+                    <h3>d. Programação de Entradas/Saídas (I/O) para Automação</h3>
+                    <p>Ajuste o comportamento do inversor via entradas digitais (<span class="code">LIx</span>) e
+                        sinalização via relé (<span class="code">RLy</span>):</p>
+
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Tipo I/O</th>
+                                <th>Menu/Parâmetro</th>
+                                <th>Função Comum</th>
+                                <th>Configuração Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Entrada (LIx)</td>
+                                <td><span class="code">CONF > FULL > Fun- > rRS</span></td>
+                                <td>Reversão (Inversão do Sentido)</td>
+                                <td>Atribua a **<span class="code">LI2</span>**</td>
+                            </tr>
+                            <tr>
+                                <td>Entrada (LIx)</td>
+                                <td><span class="code">CONF > FULL > Fun- > JOG</span></td>
+                                <td>Comando JOG (Passo a Passo)</td>
+                                <td>Atribua a **<span class="code">LI3</span>** (Frequência fixa em 5 Hz)</td>
+                            </tr>
+                            <tr>
+                                <td>Saída (R1)</td>
+                                <td><span class="code">CONF > FULL > I-O- > R1</span></td>
+                                <td>Sinalização de Operação</td>
+                                <td>Selecione **<span class="code">Run</span>**</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </li>
+
+                <li>
+                    <h3>e. Operação Final (Start/Stop)</h3>
+                    <p>Saia da programação (<span class="code">ESC</span>). Defina a frequência de referência
+                        (velocidade) no display ou potenciômetro.</p>
+                    <p>Pressione o botão verde **<span class="code">RUN</span>** no inversor (ou ative o comando na
+                        **<span class="code">LI1</span>**, se configurado) para iniciar e o botão **<span
+                            class="code">STOP/RESET</span>** para parar.</p>
+                    <p class="mt-1"><strong>Lembrete:</strong> A entrada digital **<span class="code">LI1</span>** é o
+                        comando de avanço (**RUN**) padrão de fábrica. Certifique-se de que ela esteja **inativa** antes
+                        de energizar o inversor para evitar partidas acidentais.</p>
+                </li>
+            </ol>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
